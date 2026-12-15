@@ -187,7 +187,7 @@ ${mode=='delivery'?`<div class="sec">Endereço de entrega</div>
 <input class="in" id="rua" placeholder="Rua / Logradouro" value="${esc(ad.rua)}" style="margin-top:0">
 <input class="in" id="bairro" placeholder="Bairro" value="${esc(ad.bairro)}">
 <div style="display:grid;grid-template-columns:110px 1fr;gap:8px"><input class="in" id="num" maxlength="10" placeholder="Número" value="${esc(ad.num)}"><input class="in" id="comp" placeholder="Complemento / Ponto de referência (opcional)" value="${esc(ad.comp)}"></div>`:'<p style="color:var(--mut);margin-top:8px">Retire no balcão em cerca de 20 min.</p>'}
-<div class="sec">Pagamento</div>${[['pix','💠 Pix'],['card','💳 Cartão na entrega'],['cash','💵 Dinheiro']].map(([k,n])=>`<button class="opt${pay==k?' on':''}" data-p="${k}"><span>${n}</span></button>`).join('')}
+<div class="sec">Pagamento</div><div class="opt on" style="cursor:default"><span>💠 Pagamento online via Pix <i>(Aprovação imediata)</i></span><span style="color:var(--pr);font-weight:700">✓</span></div>
 <textarea id="note" rows="2" placeholder="Observações (opcional)">${esc(nt)}</textarea><div class="err" id="err">${err||''}</div>`;
 $('#cf').innerHTML=`<div class="row"><span>Subtotal</span><span>${R(sub())}</span></div><div class="row"><span>Taxa de entrega</span><span>${fee?R(fee):'Grátis'}</span></div><div class="row tot"><span>Total</span><span>${R(sub()+fee)}</span></div><div class="err" id="hint" style="text-align:center;margin-top:6px"></div><button class="cta" id="fin" style="justify-content:center;margin-top:4px">Finalizar pedido</button>`;
 chk();$('#fin').onclick=finish}
